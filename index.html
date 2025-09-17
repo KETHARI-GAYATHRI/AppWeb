@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SJCET Students Curriculum</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+        
+        .splash-screen h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .splash-screen p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-top: 30px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+        
+        .login-header p {
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .enter-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            float: right;
+            transition: background 0.3s;
+        }
+        
+        .enter-btn:hover {
+            background: #2980b9;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .menu-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: #2c3e50;
+            padding-top: 60px;
+            transition: left 0.3s;
+            z-index: 100;
+        }
+        
+        .sidebar.open {
+            left: 0;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar ul li {
+            padding: 15px 30px;
+        }
+        
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+        
+        .sidebar ul li a i {
+            margin-right: 15px;
+        }
+        
+        .sidebar ul li:hover {
+            background: #34495e;
+        }
+        
+        .main-content {
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        
+        .attendance-percent {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .percent-green {
+            color: #27ae60;
+        }
+        
+        .percent-yellow {
+            color: #f39c12;
+        }
+        
+        .percent-orange {
+            color: #e67e22;
+        }
+        
+        .percent-red {
+            color: #e74c3c;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        .login-logout-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .login-logout-table th, .login-logout-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .login-logout-table th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+        }
+        
+        .status-pending {
+            color: #e67e22;
+            font-weight: 500;
+        }
+        
+        .qr-scanner {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .scanner-placeholder {
+            width: 250px;
+            height: 250px;
+            margin: 20px auto;
+            border: 3px dashed #3498db;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #7f8c8d;
+        }
+        
+        .scanner-placeholder i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+        
+        .scan-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .scan-btn:hover {
+            background: #2980b9;
+        }
+        
+        .scan-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #27ae60;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 90;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-box {
+                margin: 20px auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <h1>SJCET Students Curriculum</h1>
+        <p>Smart Attendance & Activity Tracking System</p>
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <h2>Student Login</h2>
+                <p>Enter your details to access your dashboard</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber" placeholder="Enter your roll number" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentMobile">Student Mobile Number</label>
+                    <input type="tel" id="studentMobile" placeholder="Enter your mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label for="parentMobile">Parent Mobile Number</label>
+                    <input type="tel" id="parentMobile" placeholder="Enter parent's mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="enter-btn">Enter <i class="fas fa-arrow-right"></i></button>
+                <div style="clear: both;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="header">
+            <div class="logo">SJCET Dashboard</div>
+            <div class="menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+
+        <div class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="#"><i class="fas fa-qrcode"></i> QR Scanner</a></li>
+                <li><a href="#"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-calendar-alt"></i> Attendance</a></li>
+                <li><a href="#"><i class="fas fa-book"></i> Library</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="overlay" id="overlay"></div>
+
+        <div class="main-content">
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Attendance Percentage</div>
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="attendance-percent percent-green" id="attendancePercent">92%</div>
+                    <div>Last updated: <span id="lastUpdated">Today, 4:30 PM</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Library Hours</div>
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="attendance-percent">34 hrs</div>
+                    <div>This semester</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Activity Tracking</div>
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Login/Logout History</div>
+                    <i class="fas fa-history"></i>
+                </div>
+                <table class="login-logout-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Login Time</th>
+                            <th>Logout Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15/09/2023</td>
+                            <td>9:15 AM</td>
+                            <td>4:30 PM</td>
+                            <td>Present</td>
+                        </tr>
+                        <tr>
+                            <td>14/09/2023</td>
+                            <td>9:05 AM</td>
+                            <td>4:25 PM</td>
+                            <td>Present</td>
+                        </tr>
+                        <tr>
+                            <td>13/09/2023</td>
+                            <td>9:20 AM</td>
+                            <td class="status-pending">Pending</td>
+                            <td>Present</td>
+                        </tr>
+                        <tr>
+                            <td>12/09/2023</td>
+                            <td class="status-pending">Pending</td>
+                            <td class="status-pending">Pending</td>
+                            <td>Absent</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card qr-scanner">
+                <div class="card-header">
+                    <div class="card-title">QR Code Scanner</div>
+                    <i class="fas fa-camera"></i>
+                </div>
+                <p>Scan your QR code for attendance during permitted hours (9:00 AM - 10:00 AM and 3:30 PM - 4:30 PM)</p>
+                
+                <div class="scanner-placeholder">
+                    <i class="fas fa-qrcode"></i>
+                    <p>QR Scanner will appear here</p>
+                </div>
+                
+                <button class="scan-btn" id="scanBtn">Scan QR Code</button>
+                <p id="scannerStatus">Scanner ready</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> Your attendance has been recorded successfully!
+    </div>
+
+    <script>
+        // DOM Elements
+        const splashScreen = document.getElementById('splashScreen');
+        const loginContainer = document.getElementById('loginContainer');
+        const dashboard = document.getElementById('dashboard');
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const loginForm = document.getElementById('loginForm');
+        const scanBtn = document.getElementById('scanBtn');
+        const scannerStatus = document.getElementById('scannerStatus');
+        const notification = document.getElementById('notification');
+        const attendancePercent = document.getElementById('attendancePercent');
+
+        // Simulate splash screen
+        setTimeout(() => {
+            splashScreen.style.opacity = '0';
+            setTimeout(() => {
+                splashScreen.style.display = 'none';
+                loginContainer.style.display = 'block';
+            }, 500);
+        }, 5000);
+
+        // Handle login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            loginContainer.style.display = 'none';
+            dashboard.style.display = 'block';
+            
+            // Show notification
+            showNotification('Login successful! Welcome to your dashboard.');
+        });
+
+        // Menu toggle functionality
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.style.display = overlay.style.display === 'block' ? 'none' : 'block';
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.style.display = 'none';
+        });
+
+        // QR Scanner simulation
+        scanBtn.addEventListener('click', () => {
+            const currentHour = new Date().getHours();
+            const currentMinutes = new Date().getMinutes();
+            const currentTime = currentHour + currentMinutes/60;
+            
+            // Check if current time is within allowed scanning hours
+            if ((currentTime >= 9 && currentTime <= 10) || (currentTime >= 15.5 && currentTime <= 16.5)) {
+                scannerStatus.textContent = 'Scanning...';
+                scanBtn.disabled = true;
+                
+                // Simulate scanning process
+                setTimeout(() => {
+                    scannerStatus.textContent = 'Scan successful! Attendance recorded.';
+                    scanBtn.disabled = false;
+                    
+                    // Show notification
+                    showNotification('QR Code scanned successfully! Attendance recorded.');
+                    
+                    // Update attendance status in the table
+                    const rows = document.querySelectorAll('.login-logout-table tbody tr');
+                    const todayRow = rows[2]; // Assuming today is the third row
+                    const loginTime = todayRow.querySelector('td:nth-child(2)');
+                    const logoutTime = todayRow.querySelector('td:nth-child(3)');
+                    
+                    if (currentTime < 12) {
+                        // Morning scan (login)
+                        loginTime.textContent = '9:15 AM';
+                        loginTime.classList.remove('status-pending');
+                    } else {
+                        // Afternoon scan (logout)
+                        logoutTime.textContent = '4:30 PM';
+                        logoutTime.classList.remove('status-pending');
+                        
+                        // Send notification to parent (simulated)
+                        setTimeout(() => {
+                            showNotification('Notification sent to parent: Your child has left the college at 4:30 PM');
+                        }, 1000);
+                    }
+                }, 2000);
+            } else {
+                scannerStatus.textContent = 'QR scanning is only available between 9:00-10:00 AM and 3:30-4:30 PM';
+                scannerStatus.style.color = '#e74c3c';
+                
+                // Reset status after 3 seconds
+                setTimeout(() => {
+                    scannerStatus.textContent = 'Scanner ready';
+                    scannerStatus.style.color = '#2c3e50';
+                }, 3000);
+            }
+        });
+
+        // Show notification function
+        function showNotification(message) {
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            notification.style.display = 'block';
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize activity chart
+        const ctx = document.getElementById('activityChart').getContext('2d');
+        const activityChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Classroom', 'Library', 'Workshop', 'Sports', 'Other'],
+                datasets: [{
+                    label: 'Hours Spent',
+                    data: [5, 2, 1.5, 1, 0.5],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Hours'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Simulate attendance percentage color coding
+        function updateAttendanceColor() {
+            const percent = parseInt(attendancePercent.textContent);
+            attendancePercent.classList.remove('percent-green', 'percent-yellow', 'percent-orange', 'percent-red');
+            
+            if (percent >= 90) {
+                attendancePercent.classList.add('percent-green');
+            } else if (percent >= 75) {
+                attendancePercent.classList.add('percent-yellow');
+            } else if (percent >= 65) {
+                attendancePercent.classList.add('percent-orange');
+            } else {
+                attendancePercent.classList.add('percent-red');
+                showNotification('Warning: Your attendance is below 65%! Please improve.');
+            }
+        }
+
+        // Initialize attendance color
+        updateAttendanceColor();
+    </script>
+</body>
+</html>
